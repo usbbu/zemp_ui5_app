@@ -1,0 +1,94 @@
+<mvc:View controllerName="com.emp.zempui5app.controller.Empinfo"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:l="sap.ui.layout"
+    xmlns:f="sap.ui.layout.form">
+    <Page id="page" title="Use Case for Read operation End to End the navigation view " showNavButton="true" navButtonPress="onPressBack">
+        <content>
+            <ObjectHeader iconActive="true" icon="/sap/opu/odata/sap/ZUSM_EMPLOYEE_DETAILS_SRV/EmpFileSet('{oModel>Empid}')/$value" title="{oModel>Name}" number="{oModel>Salary}" numberUnit="INR" iconPress="onDownload">
+                <attributes>
+                    <ObjectAttribute title="Employee Id" text="{oModel>Empid}"></ObjectAttribute>
+                    <ObjectAttribute title="Designation" text="{oModel>Desig}"></ObjectAttribute>
+                </attributes>
+                <statuses>
+                    <ObjectStatus text="{oModel>Status}" state="{=${oModel>Status} === 'PERMANENT' ? 'Success' : 'Error'}" inverted="true"></ObjectStatus>
+                </statuses>
+
+            </ObjectHeader>
+            <IconTabBar >
+                <items>
+                    <IconTabFilter icon="sap-icon://information">
+                        <f:SimpleForm id="oSFEmpDetails" title="Use case for Row Press Operation(Employee Details)" editable="false" layout="ResponsiveGridLayout" labelSpanXL="2" labelSpanL="2" labelSpanM="2" labelSpanS="12" emptySpanXL="0" emptySpanL="0" emptySpanM="0">
+                            <f:content>
+                                <Label text="Employee id"></Label>
+                                <Text text="{oModel>Empid}"></Text>
+                                <Label text="Name"></Label>
+                                <Text text="{oModel>Name}"></Text>
+                                <Label text="Designation"></Label>
+                                <Text text="{oModel>Desig}"></Text>
+                                <Label text="Email"></Label>
+                                <Text text="{oModel>Email}"></Text>
+                                <Label text="Salary"></Label>
+                                <Text text="{oModel>Salary}"></Text>
+                                <Label text="Status"></Label>
+                                <Text text="{oModel>Status}"></Text>
+                                <Label text="Phone Number"></Label>
+                                <Text text="{oModel>Phone}"></Text>
+                                <Label text="Rating"></Label>
+                                <Text text="{oModel>Rating}"></Text>
+                            </f:content>
+                        </f:SimpleForm>
+                    </IconTabFilter>
+                    <IconTabFilter icon="sap-icon://validate">
+                        <Table class="sapUiSmallMargin" width="auto" items="{oModel>toCertifications}">
+                            <columns>
+                                <Column >
+                                    <Text text="Employee Id"></Text>
+                                </Column>
+                                <Column >
+                                    <Text text="Certification Code"></Text>
+                                </Column>
+                                <Column >
+                                    <Text text="Certification Name"></Text>
+                                </Column>
+                                <Column >
+                                    <Text text="Skill"></Text>
+                                </Column>
+                            </columns>
+                            <items>
+                                <ColumnListItem >
+                                    <Text text="{oModel>Empid}"></Text>
+                                    <Text text="{oModel>Code}"></Text>
+                                    <Text text="{oModel>Name}"></Text>
+                                    <Text text="{oModel>Skill}"></Text>
+                                </ColumnListItem>
+                            </items>
+                        </Table>
+                    </IconTabFilter>
+                    <IconTabFilter icon="sap-icon://attachment">
+                        <Table class="sapUiSmallMargin" width="auto" items="{oModel>toDocuments}">
+                            <columns>
+                                <Column >
+                                    <Text text="Employee Id"></Text>
+                                </Column>
+                                <Column >
+                                    <Text text="File name"></Text>
+                                </Column>
+                                <Column >
+                                    <Text text=""></Text>
+                                </Column>
+                            </columns>
+                            <items>
+                                <ColumnListItem >
+                                    <Text text="{oModel>Empid}"></Text>
+                                    <Text text="{oModel>Filename}"></Text>
+                                    <Button icon="sap-icon://download" press="onDocDownload" type="Reject"></Button>
+                                </ColumnListItem>
+                            </items>
+                        </Table>
+                    </IconTabFilter>
+                </items>
+            </IconTabBar>
+        </content>
+    </Page>
+</mvc:View>

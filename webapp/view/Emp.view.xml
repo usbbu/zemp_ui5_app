@@ -1,0 +1,124 @@
+<mvc:View controllerName="com.emp.zempui5app.controller.Emp"
+   xmlns:mvc="sap.ui.core.mvc"
+   xmlns="sap.m"
+   xmlns:l="sap.ui.layout"
+   xmlns:f="sap.ui.layout.form"
+   xmlns:c="sap.ui.core">
+   <Page id="page" title="Use Case for Read operation End to End(Create Employee)">
+      <content>
+         <Panel headerText="Employee Search" expandable="true" expanded="true">
+            <f:SimpleForm editable="true" layout="ResponsiveGridLayout" labelSpanXL="3" labelSpanL="3" labelSpanM="3" labelSpanS="12" emptySpanXL="0" emptySpanL="0" emptySpanM="0" columnsXL="3" columnsL="3" columnsM="3">
+               <f:content>
+                  <c:Title text="Filtring fields"></c:Title>
+                  <Label text="Employee Id"></Label>
+                  <Input id="oIpEmpId"></Input>
+                  <Label text="Name"></Label>
+                  <Input id="oIpName"></Input>
+                  <Label text="Designation"></Label>
+                  <Input id="oIpDesig"></Input>
+                  <Label text="Salary"></Label>
+                  <ComboBox id="Oselopr">
+                     <items>
+                        <c:Item text="Equals" key="EQ"></c:Item>
+                        <c:Item text="Grater than" key="GT"></c:Item>
+                        <c:Item text="Less Than" key="LT"></c:Item>
+                        <c:Item text="Grater than equals" key="GE"></c:Item>
+                        <c:Item text="Less thann equals" key="LE"></c:Item>
+                     </items>
+                  </ComboBox>
+                  <Input id="oIpSal"></Input>
+                  <c:Title text="Sorting the fields"></c:Title>
+                  <Label text="Sort Field"></Label>
+                  <ComboBox id="oSortField">
+                     <items>
+                        <c:Item text="Employee Id" key="Empid"></c:Item>
+                        <c:Item text="EmpName" key="Name"></c:Item>
+                        <c:Item text="Designation" key="Desig"></c:Item>
+                        <c:Item text="salary" key="Salary"></c:Item>
+                     </items>
+                  </ComboBox>
+                  <Label text="Sort Order"></Label>
+                  <RadioButtonGroup id="oRBSorter" columns="2" selectedIndex="-1">
+                     <buttons>
+                        <RadioButton text="Ascending"></RadioButton>
+                        <RadioButton text="Desending"></RadioButton>
+                     </buttons>
+                  </RadioButtonGroup>
+
+                  <c:Title text="Grouping the fields"></c:Title>
+                  <Label text="Group Field"></Label>
+                  <ComboBox id="oGroupField">
+                     <items>
+                        <c:Item text="Designation" key="Desig"></c:Item>
+                     </items>
+                  </ComboBox>
+                  <Label text="Sort Order"></Label>
+                  <RadioButtonGroup id="oRBGrouping" columns="2" selectedIndex="-1">
+                     <buttons>
+                        <RadioButton text="Ascending"></RadioButton>
+                        <RadioButton text="Desending"></RadioButton>
+                     </buttons>
+                  </RadioButtonGroup>
+               </f:content>
+            </f:SimpleForm>
+         </Panel>
+         <FlexBox justifyContent="End">
+            <Button text="GO" type="Accept" icon="sap-icon://accept" class="sapUiTinyMarginEnd" press="OnPressGo"></Button>
+            <Button text="Rest" type="Reject" class="sapUiTinyMarginEnd" icon="sap-icon://reset" press="OnPressRest"></Button>
+         </FlexBox>
+
+
+         <Table id="oEmpTable" class="sapUiSmallMargin" width="auto" items="{oModel>/EmployeeSet}" mode="SingleSelectLeft">
+            <headerToolbar>
+               <Toolbar >
+                  <Title text="Employee Details"></Title>
+                  <ToolbarSpacer ></ToolbarSpacer>
+                  <Button text="Create Employee" type="Emphasized" icon="sap-icon://add" press="onPressCreate"></Button>
+                  <Button text="Edit Employee" type="Emphasized" icon="sap-icon://edit" press="onPressEmpEdit"></Button>
+                  <Button text="Delete Employee" type="Reject" icon="sap-icon://delete" press="onPressEmpDelete"></Button>
+                  <Button text="Download to Excel" type="Emphasized" icon="sap-icon://excel-attachment" press="onPressExport"></Button>
+               </Toolbar>
+            </headerToolbar>
+            <columns>
+               <Column >
+                  <Text text="Employee Id"></Text>
+               </Column>
+               <Column >
+                  <Text text="Name"></Text>
+               </Column>
+               <Column>
+                  <Text text="Designation"></Text>
+               </Column>
+               <Column>
+                  <Text text="Email"></Text>
+               </Column>
+               <Column>
+                  <Text text="Salary"></Text>
+               </Column>
+               <Column >
+                  <Text text="Status"></Text>
+               </Column>
+               <Column >
+                  <Text text="Phone Number"></Text>
+               </Column>
+               <Column >
+                  <Text text="Rating"></Text>
+               </Column>
+            </columns>
+            <items>
+               <ColumnListItem type="Navigation" press="onPress">
+                  <Text text="{oModel>Empid}"></Text>
+                  <Text text="{oModel>Name}"></Text>
+                  <Text text="{oModel>Desig}"></Text>
+                  <Text text="{oModel>Email}"></Text>
+                  <Text text="{oModel>Salary}"></Text>
+                  <Text text="{oModel>Status}"></Text>
+                  <Text text="{oModel>Phone}"></Text>
+                  <Text text="{oModel>Rating}"></Text>
+               </ColumnListItem>
+            </items>
+
+         </Table>
+      </content>
+   </Page>
+</mvc:View>

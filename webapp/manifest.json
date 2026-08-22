@@ -1,0 +1,151 @@
+{
+  "_version": "1.86.0",
+  "sap.app": {
+    "id": "com.emp.zempui5app",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.30.0",
+      "toolsId": "3182367a-6b21-43cc-a33a-11ed55fbf54a"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/sap/opu/odata/sap/ZUSM_EMPLOYEE_DETAILS_SRV/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/mainService/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.151.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "com.emp.zempui5app.i18n.i18n"
+        }
+      },
+      "oModel": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {}
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "transition": "slide",
+        "type": "View",
+        "viewType": "XML",
+        "path": "com.emp.zempui5app.view",
+        "async": true,
+        "viewPath": "com.emp.zempui5app.view"
+      },
+      "routes": [
+        {
+          "name": "RouteEmp",
+          "pattern": ":?query:",
+          "target": [
+            "TargetEmp"
+          ]
+        },
+
+        {
+          "name": "RouteEmpinfo",
+          "pattern": "Empinfo/{key}",
+          "target": [
+            "TargetEmpinfo"
+          ]
+        },
+          {
+          "name": "RouteCreate_emp",
+          "pattern": "Create_emp",
+          "target": [
+            "TargetCreate_emp"
+          ]
+        },
+        {
+          "name": "RouteEdit_emp",
+          "pattern": "Edit_emp/{key}",
+          "target": [
+            "TargetEdit_emp"
+          ]
+        }
+      ],
+      "targets": {
+        "TargetEmp": {
+          "id": "Emp",
+          "name": "Emp"
+        },
+
+        "TargetEmpinfo": {
+          "id": "Empinfo",
+          "name": "Empinfo"
+        },
+          "TargetCreate_emp": {
+          "id": "Create_emp",
+          "name": "Create_emp"
+        },
+        "TargetEdit_emp": {
+          "id": "Edit_emp",
+          "name": "Edit_emp"
+        }
+
+
+      }
+    },
+    "rootView": {
+      "viewName": "com.emp.zempui5app.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
+    }
+  }
+}

@@ -1,0 +1,40 @@
+<mvc:View controllerName="com.emp.zempui5app.controller.Edit_emp"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:l="sap.ui.layout"
+    xmlns:f="sap.ui.layout.form">
+    <Page id="page" title="Use Case for Update operation end to end(Edit Employee) " showNavButton="true" navButtonPress="onPressBack">
+       
+            <f:SimpleForm id="oSFEmpDetails" title="Use case for Edit employee(Employee Details)" editable="true" layout="ResponsiveGridLayout" labelSpanXL="2" labelSpanL="2" labelSpanM="2" labelSpanS="12" emptySpanXL="5" emptySpanL="5" emptySpanM="5">
+                <f:content>
+                    <Label text="Employee id"></Label>
+                    <Input id="oIpEmpId" value="{oModel>Empid}" enabled="false"></Input>
+                    <Label text="Name"></Label>
+                    <Input id="oIpName" value="{oModel>Name}"></Input>
+                    <Label text="Designation"></Label>
+                    <Input id="oIpDesign" value="{oModel>Desig}"></Input>
+                    <Label text="Email"></Label>
+                    <Input id="oIpEmailId" value="{oModel>Email}"></Input>
+                    <Label text="Salary"></Label>
+                    <Input id="oIpSala" value="{oModel>Salary}"></Input>
+                    <Label text="Status"></Label>
+                   <Input id="oIpEmpStatus" value="{oModel>Status}"></Input>
+                    <Label text="Phone Number"></Label>
+                    <Input id="oIpPhoneNum" value="{oModel>Phone}"></Input>
+                    <Label text="Rating"></Label>
+                    <Input id="oIpEmpRating" value="{oModel>Rating}"></Input>
+                </f:content>
+            </f:SimpleForm>
+
+            <footer>
+            <Bar>
+                <contentRight>
+                    <Button text="Save" type="Accept" press="onPressSave" icon="sap-icon://save"></Button>
+                    <Button text="Cancel" type="Reject" press="onPressCancel" icon="sap-icon://cancel"></Button>
+                </contentRight>
+            </Bar>
+        </footer>
+
+        
+    </Page>
+</mvc:View>
